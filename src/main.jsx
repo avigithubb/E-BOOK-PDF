@@ -6,7 +6,7 @@ import { AuthProvider } from "/src/components/AuthContext.jsx";
 import { BrowserRouter } from 'react-router-dom';
 
 createRoot(document.getElementById('root')).render(
-  <BrowserRouter basename='/E-BOOK-PDF'>
+  <BrowserRouter basename='/E-BOOK-PDF/'>
     <AuthProvider>
       <App />
     </AuthProvider>

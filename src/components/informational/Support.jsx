@@ -1,47 +1,91 @@
-import React from "react";
+import React from 'react';
+import { HelpCircle, Mail, Phone, Clock, FileQuestion } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { AppLayout, PageIntro } from '../../_shared/AppLayout';
 
-const Support = () =>{
-    return (
-        <>
-        <h1 className="font-montserrat text-[#48B3AF] mt-20">Customer Support</h1>
-        <p className="my-5">We’re here to help you with any questions, issues, or feedback related to our services and products.</p>
-        <div className="glass-effect p-10 text-left mt-20 text-md/6">
-            <h2 className="my-4"><b>📩 How to Reach Us</b></h2>
-            <ul>
-                <li>- Email Support: <a href="mailto:support.ebook@gmail.com">support.ebook@gmail.com</a></li>
-                <li>- Contact Form: <a href="/contact-us">contact us</a></li>
-                <li>- Support Hours: Monday – Friday, 9:00 AM – 6:00 PM (IST)</li>
-            </ul>
-            <h2 className="my-4"><b>🔧 Common Issues & Solutions</b></h2>
-            <h3 className="my-4"><b>Download Issues</b></h3>
-            <ul>
-                <li>- If your purchased PDF/book is not downloading, please check your email for the download link.</li>
-                <li>- Make sure to allow pop-ups and use a stable internet connection.</li>
-                <li>- Still not working? Reach out to us with your order ID.</li>
-            </ul>
-            <h3 className="my-4"><b>Payment Problems</b></h3>
-            <ul>
-                <li>- Double charges or failed payments are usually resolved within 48 hours.</li>
-                <li>- If the issue persists, email us your transaction ID for quick resolution.</li>
-            </ul>
-            <h3 className="my-4"><b>Account & Access</b></h3>
-            <ul>
-                <li>- Trouble logging in? Try resetting your password.</li>
-                <li>- If you cannot access your files, confirm that you are logged in with the same email used during purchase.</li>
-            </ul>
-            <h2 className="my-4"><b>❓ Frequently Asked Questions (FAQs)</b></h2>
-            <ul>
-                <li className="flex flex-col"><span><b>Can I get a refund?</b></span><span>Refunds are available only if the file is corrupted or inaccessible. Please see our Refund Policy for details.</span></li>
-                <li className="flex flex-col"><span><b>How long will I have access to my PDFs?</b></span><span>All purchases are available for lifetime access unless otherwise stated.</span></li>
-                <li className="flex flex-col"><span><b>Can I use my purchase on multiple devices?</b></span><span>Yes, you can access your files on any device using your registered email.</span></li>
-            </ul>
+export function Support() {
+  return (
+    <AppLayout>
+      <PageIntro
+        eyebrow="Help & Assistance"
+        title="We're here to help you study without friction."
+        copy="Questions regarding an exam paper download, payment confirmation, or accessing notes? Browse common answers or reach out directly."
+      />
+      <main className="py-10 sm:py-14">
+        <div className="grid gap-8 lg:grid-cols-[1.2fr_.8fr]">
+          <div className="space-y-6">
+            <h2 className="serif text-2xl font-semibold text-[#102a43] flex items-center gap-2">
+              <FileQuestion className="text-[#1769aa]" size={22} />
+              Frequently Asked Questions
+            </h2>
 
-            <h2 className="my-4"><b>🆘 Need More Help?</b></h2>
-            <p>If your issue isn’t listed here, don’t worry. Our support team is just one click away!</p>
-            <span><b>Phone no:</b> <em>+91-9770702945</em></span>
+            <div className="space-y-4">
+              {[
+                [
+                  'How do I access my purchased PDFs?',
+                  'Once an order is completed, visit your "My PDFs" shelf from your account menu to download high-resolution PDF copies anytime.',
+                ],
+                [
+                  'Can I practice with previous year papers offline?',
+                  'Yes! All downloaded papers and revision guides can be saved to your mobile, tablet, or PC for offline study sessions.',
+                ],
+                [
+                  'What payment methods are supported?',
+                  'We support Google Pay, UPI, Debit/Credit cards, and Net Banking through trusted secure payment gateways.',
+                ],
+                [
+                  'What if a download fails or a file is corrupted?',
+                  'Reach out to our student helpline with your order reference and we will promptly re-issue your download link within 24 hours.',
+                ],
+              ].map(([q, a]) => (
+                <div
+                  key={q}
+                  className="rounded-[24px] border border-[#c6dbea] bg-white/70 p-6 shadow-xs"
+                >
+                  <h3 className="serif text-lg font-semibold text-[#102a43]">{q}</h3>
+                  <p className="mt-2 text-sm leading-6 text-[#5d7287]">{a}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <aside className="space-y-5">
+            <div className="rounded-[28px] border border-[#c6dbea] bg-[#d8ebfb] p-6 shadow-xs">
+              <HelpCircle className="text-[#1769aa]" size={26} />
+              <h3 className="serif mt-6 text-xl font-semibold text-[#102a43]">Direct Support Desk</h3>
+              <p className="mt-2 text-sm text-[#5d7287]">
+                We reply to student inquiries within one business day.
+              </p>
+
+              <div className="mt-6 space-y-3 text-sm font-semibold text-[#102a43]">
+                <div className="flex items-center gap-2.5">
+                  <Mail size={16} className="text-[#1769aa]" />
+                  <a href="mailto:support.epdf@gmail.com" className="hover:underline">
+                    support.epdf@gmail.com
+                  </a>
+                </div>
+                <div className="flex items-center gap-2.5">
+                  <Phone size={16} className="text-[#1769aa]" />
+                  <span>+91-9770702945</span>
+                </div>
+                <div className="flex items-center gap-2.5 text-xs text-[#5d7287]">
+                  <Clock size={16} className="text-[#1769aa]" />
+                  <span>Mon - Fri, 9:00 AM - 6:00 PM IST</span>
+                </div>
+              </div>
+
+              <Link
+                to="/contact-us"
+                className="mt-6 inline-block w-full rounded-full bg-[#183b3b] py-3 text-center text-xs font-bold text-white transition hover:bg-[#1769aa]"
+              >
+                Send Us a Note
+              </Link>
+            </div>
+          </aside>
         </div>
-        </>
-    )
+      </main>
+    </AppLayout>
+  );
 }
 
 export default Support;

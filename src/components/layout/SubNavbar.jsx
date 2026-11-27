@@ -1,30 +1,27 @@
-import React from "react";
+import React from 'react';
+import { Link } from 'react-router-dom';
 
-const SubNavbar = () =>{
-    return (
-        <>
-        <nav className="glass-effect bg-white-50 dark:bg-white-700">
-            <div className="max-w-screen-xl px-4 py-3 mx-auto">
-                <div className="flex items-center justify-center">
-                    <ul className="flex flex-row font-medium mt-0 space-x-8 rtl:space-x-reverse text-sm">
-                        <li>
-                            <a href="/" className="text-gray-900 dark:text-white hover:underline" aria-current="page">Home</a>
-                        </li>
-                        <li>
-                            <a href="/categories" className="text-gray-900 dark:text-white hover:underline">Categories</a>
-                        </li>
-                        <li>
-                            <a href="/about" className="text-gray-900 dark:text-white hover:underline">About</a>
-                        </li>
-                        <li>
-                            <a href="/contactUs" className="text-gray-900 dark:text-white hover:underline">Contact us</a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-        </>
-    )
-}
+const SubNavbar = () => {
+  return (
+    <nav className="border-b border-[#c6dbea] bg-white/60 py-3">
+      <div className="mx-auto flex max-w-[1240px] items-center justify-center px-4">
+        <ul className="flex items-center space-x-8 text-sm font-semibold text-[#53656a]">
+          <li>
+            <Link to="/" className="hover:text-[#1769aa]">Home</Link>
+          </li>
+          <li>
+            <Link to="/categories" className="hover:text-[#1769aa]">Categories</Link>
+          </li>
+          <li>
+            <Link to="/about" className="hover:text-[#1769aa]">About</Link>
+          </li>
+          <li>
+            <Link to="/contact-us" className="hover:text-[#1769aa]">Contact us</Link>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  );
+};
 
 export default SubNavbar;

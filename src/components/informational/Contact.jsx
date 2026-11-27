@@ -1,64 +1,118 @@
-import React, {useState, useEffect} from "react";
-import SubNavbar from "../layout/SubNavbar.jsx";
-import Footer from "../layout/Footer";
+import React, { useState } from 'react';
+import { Mail, MapPin, Send, Phone } from 'lucide-react';
+import { AppLayout, Notice, PageIntro } from '../../_shared/AppLayout';
+import { Field } from '../../_shared/PageBits';
 
-const ContactUs = () => {
-    const [formData, setData] = useState({
-        name: "",
-        email: "",
-        subject: "",
-        message: "",
-    })
-    const [isSubmit, setSubmit] = useState(false);
+export function Contact() {
+  const [sent, setSent] = useState(false);
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    subject: '',
+    message: '',
+  });
 
-    function handleSubmit(e){
-        e.preventDefault();
-        setSubmit(true);
-    }
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
 
-    useEffect(()=>{
-        if(isSubmit){
-            
-            setSubmit(false);
-        }
-    }, [isSubmit])
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setSent(true);
+    setTimeout(() => {
+      setFormData({ name: '', email: '', subject: '', message: '' });
+    }, 1000);
+  };
 
-    function handleChange(e){
-        const {name, value} = e.target;
+  return (
+    <AppLayout active="Contact">
+      <PageIntro
+        eyebrow="A note is always welcome"
+        title="Tell us what would make EPDF more useful."
+        copy="Questions about a resource, an idea for the library, or a problem worth fixing? Write to the team behind the reading room."
+      />
+      <main className="grid gap-10 py-10 sm:py-14 lg:grid-cols-[.8fr_1.2fr]">
+        <aside className="space-y-4">
+          <div className="rounded-[26px] border border-[#c6dbea] bg-[#d8ebfb] p-6 shadow-xs">
+            <Mail className="text-[#1769aa]" size={24} />
+            <h3 className="serif mt-10 text-lg font-semibold text-[#102a43]">Email the team</h3>
+            <p className="mt-1 text-sm font-medium text-[#5d7287]">support.epdf@gmail.com</p>
+          </div>
 
-        setData(prevValue =>({
-            ...prevValue,
-            [name]: value
-        }))
-    }
+          <div className="rounded-[26px] border border-[#c6dbea] bg-[#eaf1fb] p-6 shadow-xs">
+            <MapPin className="text-[#9b6c1e]" size={24} />
+            <h3 className="serif mt-10 text-lg font-semibold text-[#102a43]">Based in</h3>
+            <p className="mt-1 text-sm font-medium text-[#5d7287]">
+              Jabalpur, Madhya Pradesh · India
+            </p>
+          </div>
 
-    return (
-        <>
-        <SubNavbar />
-        <div className="w-[100vw] lg:w-230">
-        <h2 className="font-montserrat b-[#48B3AF] text-md w-[40%] m-auto my-5 ">📌 Get in Touch With Us</h2>
-        <p className="font-montserrat text-xl w-[60%] m-auto my-5 text-[#48B3AF]">We’d love to hear from you!
-        Whether you have questions about our PDFs, need assistance with your account, or want to collaborate — we’re here to help.
-        </p>
-        <form onSubmit={handleSubmit} class="glass-effect flex flex-col gap-4 rounded-lg p-8 max-w-md m-auto my-10">
-            <label for="name" class="text-left font-medium">Your Name</label>
-            <input onChange={handleChange} type="text" id="name" name="name" class="border rounded p-2" value={formData.name} required />
+          <div className="rounded-[26px] border border-[#c6dbea] bg-white/70 p-6 shadow-xs">
+            <Phone className="text-[#1769aa]" size={24} />
+            <h3 className="serif mt-10 text-lg font-semibold text-[#102a43]">Direct Support</h3>
+            <p className="mt-1 text-sm font-medium text-[#5d7287]">+91-9770702945</p>
+            <p className="text-xs text-[#68829b]">Mon - Fri, 9:00 AM - 6:00 PM IST</p>
+          </div>
+        </aside>
 
-            <label for="email" class="text-left font-medium">Email Address</label>
-            <input onChange={handleChange} type="email" id="email" name="email" class="border rounded p-2" value={formData.email} required />
+        <form
+          onSubmit={handleSubmit}
+          className="space-y-5 rounded-[30px] border border-[#c6dbea] bg-white/65 p-6 shadow-[0_18px_40px_rgba(16,42,67,.06)] sm:p-9"
+        >
+          <div className="grid gap-5 sm:grid-cols-2">
+            <Field
+              label="Your name"
+              name="name"
+              placeholder="e.g. Aarav Sharma"
+              value={formData.name}
+              onChange={handleChange}
+            />
+            <Field
+              label="Email address"
+              name="email"
+              type="email"
+              placeholder="you@university.edu"
+              value={formData.email}
+              onChange={handleChange}
+            />
+          </div>
 
-            <label for="subject" class="text-left font-medium">Subject</label>
-            <input onChange={handleChange} type="text" id="subject" name="subject" class="border rounded p-2" value={formData.subject} required />
+          <Field
+            label="Subject"
+            name="subject"
+            placeholder="e.g. Question about Physics Semester 3 paper"
+            value={formData.subject}
+            onChange={handleChange}
+          />
 
-            <label for="message" class="text-left font-medium">Message</label>
-            <textarea onChange={handleChange} id="message" name="message" rows="4" class="border rounded p-2" value={formData.message} required></textarea>
+          <label className="block text-sm font-semibold text-[#365a78]">
+            Message
+            <textarea
+              required
+              rows={5}
+              name="message"
+              value={formData.message}
+              onChange={handleChange}
+              placeholder="Write a little context so we can help you best..."
+              className="focus mt-2 w-full rounded-2xl border border-[#b9d3e7] bg-[#f9fcff] px-4 py-3.5 text-sm font-normal text-[#102a43] outline-none transition placeholder:text-[#8aa0b4] focus:border-[#1769aa] focus:ring-4 focus:ring-[#d8ebfb]"
+            />
+          </label>
 
-            <button type="submit" class="bg-green-500 text-white rounded-lg p-3 mt-2 hover:bg-green-600">Send Message</button>
+          <button
+            type="submit"
+            className="focus inline-flex items-center gap-2 rounded-full bg-[#183b3b] px-7 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#1769aa]"
+          >
+            Send message <Send size={15} />
+          </button>
+
+          {sent && (
+            <Notice text="Thanks for writing to us! Your message has been received." />
+          )}
         </form>
-        </div>
-        <Footer />
-        </>
-    )
+      </main>
+    </AppLayout>
+  );
 }
 
-export default ContactUs;
+export default Contact;

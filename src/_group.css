@@ -1,0 +1,268 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+@layer base {
+  .epdf-pages {
+    --ink: #102a43;
+    --teal: #1769aa;
+    --paper: #eff7ff;
+    --muted: #5d7287;
+    --line: #c6dbea;
+    --amber: #e3a33e;
+    min-height: 100vh;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+  }
+  .epdf-pages::selection {
+    background: #b9dcf5;
+    color: #102a43;
+  }
+  .epdf-pages .serif {
+    font-family: 'Playfair Display', serif;
+  }
+  .epdf-pages .focus:focus-visible {
+    outline: 3px solid #e3a33e;
+    outline-offset: 3px;
+  }
+  .epdf-pages .noise {
+    position: relative;
+    isolation: isolate;
+  }
+  .epdf-pages .noise:before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: .035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
+  }
+  .epdf-pages [class~="bg-[#dceee4]"] { background-color: #d8ebfb !important; }
+  .epdf-pages [class~="bg-[#dceaf1]"] { background-color: #d7efff !important; }
+  .epdf-pages [class~="bg-[#e7e3f3]"] { background-color: #e5edff !important; }
+  .epdf-pages [class~="bg-[#f6e2ca]"] { background-color: #eaf1fb !important; }
+  .epdf-pages [class~="bg-[#eff8f1]"] { background-color: #e8f4ff !important; }
+  .epdf-pages [class~="bg-[#e2f2e7]"] { background-color: #dceeff !important; }
+  .epdf-pages [class~="bg-[#fffdf8]"] { background-color: #f9fcff !important; }
+  .epdf-pages [class~="bg-[#183b3b]"], .epdf-pages [class~="bg-[#173f43]"] { background-color: #123b66 !important; }
+  .epdf-pages [class~="hover:bg-[#286b68]"]:hover { background-color: #1769aa !important; }
+  .epdf-pages [class~="text-[#183b3b]"]:not([class*="bg-[#1"]):not([class*="bg-[#0"]), 
+  .epdf-pages [class~="text-[#173f43]"]:not([class*="bg-[#1"]):not([class*="bg-[#0"]) { color: #102a43; }
+  .epdf-pages [class~="text-[#1e6460]"], .epdf-pages [class~="text-[#1d6465]"], .epdf-pages [class~="text-[#2f7f78]"] { color: #1769aa !important; }
+  .epdf-pages [class~="text-[#285c59]"], .epdf-pages [class~="text-[#2e5055]"] { color: #20547a !important; }
+  .epdf-pages [class~="text-[#34565b]"], .epdf-pages [class~="text-[#53656a]"], .epdf-pages [class~="text-[#536b6d]"], .epdf-pages [class~="text-[#38545a]"] { color: #365a78 !important; }
+  .epdf-pages [class~="text-[#71817f]"], .epdf-pages [class~="text-[#687a79]"], .epdf-pages [class~="text-[#6d7d7b]"], .epdf-pages [class~="text-[#557275]"], .epdf-pages [class~="text-[#6b8580]"] { color: #68829b !important; }
+  .epdf-pages [class~="text-[#87552d]"], .epdf-pages [class~="text-[#a75b42]"] { color: #9b6c1e !important; }
+  .epdf-pages [class~="text-[#665b86]"], .epdf-pages [class~="text-[#625f73]"] { color: #506d96 !important; }
+  .epdf-pages [class~="border-[#d9dfd3]"], .epdf-pages [class~="border-[#d7e1da]"], .epdf-pages [class~="border-[#dce5df]"], .epdf-pages [class~="border-[#dfe6e1]"] { border-color: #c6dbea !important; }
+  .epdf-pages [class~="border-[#cdded7]"], .epdf-pages [class~="border-[#c8d8d1]"], .epdf-pages [class~="border-[#b9cec6]"], .epdf-pages [class~="border-[#9fbbb0]"] { border-color: #b9d3e7 !important; }
+  .epdf-pages [class~="focus:border-[#2f7f78]"]:focus { border-color: #1769aa !important; }
+  .epdf-pages [class~="focus:ring-[#dceee4]"]:focus { --tw-ring-color: #d8ebfb !important; }
+
+  /* High contrast rules for dark background elements & buttons */
+  .epdf-pages [class*="bg-[#183b3b]"],
+  .epdf-pages [class*="bg-[#123b66]"],
+  .epdf-pages [class*="bg-[#173f43]"],
+  .epdf-pages [class*="bg-[#153f4c]"],
+  .epdf-pages [class*="bg-[#102a43]"] {
+    color: #ffffff;
+  }
+
+  .epdf-pages [class*="bg-[#183b3b]"] h1,
+  .epdf-pages [class*="bg-[#183b3b]"] h2,
+  .epdf-pages [class*="bg-[#183b3b]"] h3,
+  .epdf-pages [class*="bg-[#183b3b]"] h4,
+  .epdf-pages [class*="bg-[#183b3b]"] h5,
+  .epdf-pages [class*="bg-[#183b3b]"] h6,
+  .epdf-pages [class*="bg-[#123b66]"] h1,
+  .epdf-pages [class*="bg-[#123b66]"] h2,
+  .epdf-pages [class*="bg-[#123b66]"] h3,
+  .epdf-pages [class*="bg-[#123b66]"] h4,
+  .epdf-pages [class*="bg-[#123b66]"] h5,
+  .epdf-pages [class*="bg-[#123b66]"] h6,
+  .epdf-pages [class*="bg-[#153f4c]"] h1,
+  .epdf-pages [class*="bg-[#153f4c]"] h2,
+  .epdf-pages [class*="bg-[#153f4c]"] h3,
+  .epdf-pages [class*="bg-[#153f4c]"] h4 {
+    color: #ffffff !important;
+  }
+
+  /* All dark buttons ensure bright white text and bright hover state */
+  button[class*="bg-[#183b3b]"],
+  button[class*="bg-[#123b66]"],
+  a[class*="bg-[#183b3b]"],
+  a[class*="bg-[#123b66]"],
+  .btn-dark {
+    color: #ffffff !important;
+    background-color: #123b66;
+  }
+  button[class*="bg-[#183b3b]"]:hover,
+  button[class*="bg-[#123b66]"]:hover,
+  a[class*="bg-[#183b3b]"]:hover,
+  a[class*="bg-[#123b66]"]:hover,
+  .btn-dark:hover {
+    color: #ffffff !important;
+    background-color: #1769aa !important;
+  }
+  .epdf-pages .rise { animation: epdf-rise .65s ease both; }
+  @keyframes epdf-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  
+  /* Cursor Musical Trail Animation */
+  @keyframes epdfNoteFloat {
+    0% {
+      opacity: 0.95;
+      transform: translate(-50%, -50%) translateY(0px) translateX(0px) scale(0.65) rotate(0deg);
+    }
+    30% {
+      opacity: 1;
+      transform: translate(-50%, -50%) translateY(-22px) translateX(calc(var(--drift) * 0.45)) scale(1.15) rotate(calc(var(--rot, 0deg) * 0.5));
+    }
+    70% {
+      opacity: 0.75;
+      transform: translate(-50%, -50%) translateY(-48px) translateX(calc(var(--drift) * 0.85)) scale(1.02) rotate(var(--rot, 15deg));
+    }
+    100% {
+      opacity: 0;
+      transform: translate(-50%, -50%) translateY(-75px) translateX(var(--drift)) scale(0.4) rotate(var(--rot, 30deg));
+    }
+  }
+
+  /* Gentle Floating Animation */
+  @keyframes epdf-float {
+    0%, 100% {
+      transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-6px) rotate(2deg);
+    }
+  }
+
+  @keyframes epdf-float-slow {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-9px);
+    }
+  }
+
+  @keyframes epdf-pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 0 0 rgba(23, 105, 170, 0.25);
+    }
+    50% {
+      box-shadow: 0 0 16px 4px rgba(23, 105, 170, 0.18);
+    }
+  }
+
+  @keyframes epdf-heart-pop {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.35); }
+    75% { transform: scale(0.9); }
+    100% { transform: scale(1); }
+  }
+
+  @keyframes epdf-shimmer {
+    0% { transform: translateX(-100%) rotate(25deg); }
+    100% { transform: translateX(200%) rotate(25deg); }
+  }
+
+  /* Utility classes for animations and hover effects */
+  .animate-float {
+    animation: epdf-float 4s ease-in-out infinite;
+  }
+  .animate-float-slow {
+    animation: epdf-float-slow 6s ease-in-out infinite;
+  }
+  .animate-float-delayed {
+    animation: epdf-float 4.5s ease-in-out 1.2s infinite;
+  }
+  .animate-pulse-glow {
+    animation: epdf-pulse-glow 3.5s ease-in-out infinite;
+  }
+  .heart-pop {
+    animation: epdf-heart-pop 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  /* Hover Lift & 3D Lighting */
+  .hover-lift {
+    transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.32s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, border-color 0.25s ease;
+  }
+  .hover-lift:hover {
+    transform: translateY(-5px) scale(1.008);
+    box-shadow: 0 20px 38px -10px rgba(16, 42, 67, 0.12), 0 0 1px 1px rgba(23, 105, 170, 0.08);
+  }
+
+  /* Tactile Button Feedback */
+  .btn-tactile {
+    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .btn-tactile:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px -4px rgba(23, 105, 170, 0.28);
+  }
+  .btn-tactile:active {
+    transform: translateY(1px) scale(0.96);
+  }
+
+  /* Shimmer Hover Container */
+  .shimmer-container {
+    position: relative;
+    overflow: hidden;
+  }
+  .shimmer-container::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+      60deg,
+      rgba(255, 255, 255, 0) 30%,
+      rgba(255, 255, 255, 0.35) 50%,
+      rgba(255, 255, 255, 0) 70%
+    );
+    transform: translateX(-100%) rotate(25deg);
+    pointer-events: none;
+    transition: transform 0.8s ease;
+  }
+  .shimmer-container:hover::after {
+    transform: translateX(100%) rotate(25deg);
+  }
+
+  /* Nav Links with animated expanding underlines */
+  .nav-link-anim {
+    position: relative;
+    transition: color 0.2s ease;
+  }
+  .nav-link-anim::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: #1769aa;
+    border-radius: 2px;
+    transition: width 0.28s cubic-bezier(0.16, 1, 0.3, 1), left 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .nav-link-anim:hover::after,
+  .nav-link-anim.active::after {
+    width: 100%;
+    left: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .epdf-pages .rise,
+    .animate-float,
+    .animate-float-slow,
+    .animate-float-delayed,
+    .animate-pulse-glow,
+    .heart-pop,
+    .hover-lift:hover {
+      animation: none !important;
+      transform: none !important;
+    }
+  }
+}

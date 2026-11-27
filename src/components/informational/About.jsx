@@ -1,60 +1,83 @@
-import React, { useState } from "react";
-import Footer from "../layout/Footer";
+import React from 'react';
+import { BookOpen, Check, Compass, Heart } from 'lucide-react';
+import { AppLayout, PageIntro } from '../../_shared/AppLayout';
 
-
-const About = () => {
-    return(
-        <>
-        <nav className="glass-effect bg-white-50 dark:bg-white-700">
-            <div className="max-w-screen-xl px-4 py-3 mx-auto">
-                <div className="flex items-center justify-center">
-                    <ul className="flex flex-row font-medium mt-0 space-x-8 rtl:space-x-reverse text-sm">
-                        <li>
-                            <a href="/" className="text-gray-900 dark:text-white hover:underline" aria-current="page">Home</a>
-                        </li>
-                        <li>
-                            <a href="/categories" className="text-gray-900 dark:text-white hover:underline">Categories</a>
-                        </li>
-                        <li>
-                            <a href="/about" className="text-gray-900 dark:text-white hover:underline">About</a>
-                        </li>
-                        <li>
-                            <a href="/contactUs" className="text-gray-900 dark:text-white hover:underline">Contact us</a>
-                        </li>
-                    </ul>
-                </div>
+export function About() {
+  return (
+    <AppLayout active="About">
+      <PageIntro
+        eyebrow="Why EPDF exists"
+        title="A little more ease in the study routine."
+        copy="EPDF is a student-first resource library for RDVV learners: a considered place to find the paper, note, book, or music guide you need next."
+      />
+      <main className="py-10 sm:py-14">
+        <section className="grid gap-5 border-b border-[#c6dbea] pb-12 lg:grid-cols-[.85fr_1.15fr]">
+          <div className="hover-lift flex flex-col justify-between rounded-[28px] bg-gradient-to-br from-[#123b66] to-[#183b3b] p-7 text-white sm:p-10 shadow-lg border border-[#c6dbea]/40">
+            <Compass size={28} className="text-[#e3a33e] animate-float" />
+            <div className="mt-16">
+              <h2 className="serif text-3xl font-semibold leading-tight tracking-[-.04em] sm:text-4xl text-white">
+                Make knowledge easier to reach.
+              </h2>
+              <p className="mt-4 max-w-sm text-sm leading-6 text-[#d8ebfb]">
+                Not a noisy marketplace. A reliable reading room for the material students return to.
+              </p>
             </div>
-        </nav>
-        <div className="w-[100vw] lg:w-[60vw]">
-            <h1 className="font-sacramento text-[#48B3AF] mt-20">About Us</h1>
-            <div className="glass-effect w-[80%] m-auto text-left p-5 my-10">
-                <p>Welcome to <b>epdf</b>, your trusted platform for accessing high-quality digital learning resources. We are dedicated to providing students, educators, and lifelong learners with easy access to ebooks, semester notes, previous year papers, and music PDFs—all in one place.</p>
-                <p className="my-5"><b>Our mission is simple:</b></p>
-                <span>📚 Make knowledge accessible, affordable, and well-organized.</span>
-                <h2 className="my-5"><b>What We Offer</b></h2>
-                <ul>
-                    <li><b>Semester Notes</b>-<span>Concise and structured materials to help you prepare faster.</span></li>
-                    <li><b>Full E-Books</b>-<span>In-depth resources for comprehensive learning.</span></li>
-                    <li><b>Previous Year Papers</b>-<span>Practice and prepare with real exam material.</span></li>
-                    <li><b>Music PDFs</b>-<span>Notes and guides for passionate learners and musicians.</span></li>
-                </ul>
-                <h2 className="my-5"><b>Why Choose Us?</b></h2>
-                <div className="flex flex-col">
-                    <span>✅ Easy and secure downloads</span>
-                    <span>✅ Affordable pricing for everyone</span>
-                    <span>✅ Simple, user-friendly interface</span>
-                    <span>✅ A growing library of diverse categories</span>
-                </div>
-                <h2 className="my-5"><b>Our Vision</b></h2>
-                <p>We believe learning should not be restricted by physical boundaries. By providing digital resources, we aim to empower learners everywhere to study smarter, achieve more, and save time.</p>
-                <h2 className="my-5"><b>Join Us</b></h2>
-                <p>Be part of our growing community of learners and knowledge seekers. Whether you’re preparing for exams, diving into new subjects, or exploring music, we’ve got the right PDFs for you.</p>
+          </div>
 
-            </div>
-        </div>
-        <Footer />
-        </>
-    )
+          <div className="grid gap-4 sm:grid-cols-2">
+            {[
+              [
+                '01',
+                'Organized by need',
+                'Find resources through familiar shelves, not a maze of menus.',
+                BookOpen,
+              ],
+              [
+                '02',
+                'Built for return visits',
+                'Save the papers and notes that deserve a second look.',
+                Heart,
+              ],
+              [
+                '03',
+                'Open to contributors',
+                'Help the next student by sharing work you have permission to share.',
+                Check,
+              ],
+              [
+                '04',
+                'Grounded in RDVV',
+                'A growing collection shaped around local university routines.',
+                Compass,
+              ],
+            ].map(([n, t, c, IconComponent]) => {
+              const Icon = IconComponent;
+              return (
+                <div
+                  key={n}
+                  className="rounded-[24px] border border-[#c6dbea] bg-white/60 p-6 shadow-xs transition hover:bg-white"
+                >
+                  <span className="text-xs font-bold text-[#e3a33e]">{n}</span>
+                  <Icon size={20} className="mt-8 text-[#1769aa]" />
+                  <h3 className="serif mt-3 text-lg font-semibold text-[#102a43]">{t}</h3>
+                  <p className="mt-2 text-xs leading-5 text-[#5d7287]">{c}</p>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        <section className="max-w-2xl py-12">
+          <h2 className="serif text-3xl font-semibold tracking-[-.04em] sm:text-4xl text-[#102a43]">
+            The vision is simple.
+          </h2>
+          <p className="mt-5 text-base leading-8 text-[#5d7287]">
+            Students should spend their attention understanding a subject, not hunting through scattered files. EPDF brings previous year papers, semester notes, full e-books, and music study material into one calm, useful place.
+          </p>
+        </section>
+      </main>
+    </AppLayout>
+  );
 }
 
 export default About;

@@ -20,10 +20,12 @@ import Profile from "./components/user/UserProfile.jsx";
 import Policy from "./components/informational/Policy.jsx";
 import Support from "./components/informational/Support.jsx";
 import Licence from './components/informational/Licence.jsx';
+import MusicalNotesTrail from './components/MusicalNotesTrail.jsx';
 
 function App() {
   return (
     <>
+      <MusicalNotesTrail />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
@@ -50,3 +52,4 @@ function App() {
 }
 
 export default App
+
